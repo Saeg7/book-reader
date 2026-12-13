@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Моя книга — читалка</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="book-data.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="На главную">Моя книга</a>
+    <div class="toolbar">
+      <label class="chapter-picker">
+        <span class="sr-only">Выберите главу</span>
+        <select id="chapter-select" aria-label="Выберите главу"></select>
+      </label>
+      <div class="reading-tools" aria-label="Настройки чтения">
+        <button class="icon-button" id="font-smaller" type="button" aria-label="Уменьшить текст" title="Уменьшить текст">А−</button>
+        <button class="icon-button" id="font-larger" type="button" aria-label="Увеличить текст" title="Увеличить текст">А+</button>
+        <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Включить тёмную тему" title="Тёмная тема">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="reader" id="reader">
+    <div class="chapter-info">
+      <p class="eyebrow">ЛИЧНАЯ БИБЛИОТЕКА</p>
+      <h1 id="chapter-title"></h1>
+    </div>
+
+    <section class="page-sheet" aria-label="Страница книги">
+      <div class="page-text" id="page-text" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <nav class="page-navigation" aria-label="Навигация по книге">
+      <button class="nav-button" id="previous-page" type="button">
+        <span aria-hidden="true">←</span><span class="nav-label">Назад</span>
+      </button>
+      <div class="page-status">
+        <span id="page-count"></span>
+        <div class="progress-track" aria-hidden="true"><div class="progress-value" id="progress-value"></div></div>
+      </div>
+      <button class="nav-button next-button" id="next-page" type="button">
+        <span class="nav-label">Далее</span><span aria-hidden="true">→</span>
+      </button>
+    </nav>
+    <p class="keyboard-hint">Листайте стрелками на клавиатуре или кнопками</p>
+  </main>
+
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+</body>
+</html>
